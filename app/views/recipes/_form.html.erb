@@ -1,0 +1,32 @@
+<turbo-frame id="<%= recipe.persisted? ? dom_id(recipe) : 'new_recipe' %>">
+  <div class="rounded-lg shadow bg-white p-5">
+    <%= form_with model: recipe, class: "space-y-4" do |form| %>
+      <div>
+        <%= form.label :name, class: "block text-sm font-medium" %>
+        <%= form.text_field :name, required: true, class: "mt-1 w-full rounded border border-gray-300 px-3 py-2" %>
+      </div>
+
+      <div>
+        <%= form.label :url, class: "block text-sm font-medium" %>
+        <%= form.url_field :url, class: "mt-1 w-full rounded border border-gray-300 px-3 py-2" %>
+      </div>
+
+      <div>
+        <%= form.label :tag_list, "Tags (comma-separated)", class: "block text-sm font-medium" %>
+        <%= form.text_field :tag_list, value: recipe.tag_list, class: "mt-1 w-full rounded border border-gray-300 px-3 py-2" %>
+      </div>
+
+      <div>
+        <%= form.label :notes, class: "block text-sm font-medium" %>
+        <%= form.text_area :notes, rows: 4, class: "mt-1 w-full rounded border border-gray-300 px-3 py-2" %>
+      </div>
+
+      <div class="flex gap-2">
+        <%= form.submit class: "rounded bg-blue-600 px-4 py-2 text-white" %>
+        <% if recipe.persisted? %>
+          <%= link_to "Cancel", root_path, class: "rounded border border-gray-300 px-4 py-2" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</turbo-frame>
