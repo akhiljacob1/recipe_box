@@ -8,6 +8,7 @@ gem "turbo-rails"
 gem "stimulus-rails"
 gem "tailwindcss-rails"
 gem "jbuilder"
+gem "bootsnap", require: false
 gem "pg_search"
 
 group :development, :test do

@@ -1,5 +1,5 @@
 class RecipesController < ApplicationController
-  before_action :set_recipe, only: %i[update destroy]
+  before_action :set_recipe, only: %i[edit update destroy]
 
   def index
     @query = params[:query].to_s.strip
@@ -13,7 +13,11 @@ class RecipesController < ApplicationController
   end
 
   def new
-    @recipe = params[:id].present? ? Recipe.find(params[:id]) : Recipe.new
+    @recipe = Recipe.new
+    render partial: "recipes/form", locals: { recipe: @recipe }
+  end
+
+  def edit
     render partial: "recipes/form", locals: { recipe: @recipe }
   end
 
