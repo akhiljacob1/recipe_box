@@ -1,0 +1,23 @@
+<div class="space-y-6">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <h1 class="text-2xl font-bold">Recipe Box</h1>
+    <%= link_to "Add Recipe", new_recipe_path, data: { turbo_frame: "new_recipe" }, class: "inline-flex items-center rounded bg-blue-600 px-4 py-2 text-white" %>
+  </div>
+
+  <%= form_with url: root_path, method: :get, class: "space-y-2" do %>
+    <%= text_field_tag :query, @query, placeholder: "Search by name or tag", class: "w-full rounded border border-gray-300 px-3 py-2" %>
+    <% if @active_tag.present? %>
+      <%= hidden_field_tag :tag, @active_tag %>
+    <% end %>
+  <% end %>
+
+  <% if @active_tag.present? %>
+    <p class="text-sm text-gray-600">Filtering by tag: <span class="font-semibold"><%= @active_tag %></span> · <%= link_to "Clear", root_path, class: "underline" %></p>
+  <% end %>
+
+  <turbo-frame id="new_recipe"></turbo-frame>
+
+  <div id="recipes" class="space-y-4">
+    <%= render @recipes %>
+  </div>
+</div>
