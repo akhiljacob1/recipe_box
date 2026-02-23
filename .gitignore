@@ -10,3 +10,6 @@
 !/storage/.keep
 /node_modules
 /public/assets
+
+/app/assets/builds/*
+!/app/assets/builds/.keep
